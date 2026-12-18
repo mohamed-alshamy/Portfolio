@@ -15,63 +15,53 @@ import { FaXTwitter } from "react-icons/fa6";
 const contacts = [
   {
     name: "Email",
-    value: "mohamed.elsayed.alshamy@gmail.com",
     href: "mailto:mohamed.elsayed.alshamy@gmail.com",
-    icon: <FaEnvelope size={26} />,
+    icon: <FaEnvelope size={28} />,
   },
   {
     name: "Phone",
-    value: "+20 100 190 2838",
     href: "tel:+201001902838",
-    icon: <FaPhoneAlt size={24} />,
+    icon: <FaPhoneAlt size={26} />,
   },
   {
     name: "WhatsApp",
-    value: "+20 100 190 2838",
     href: "https://wa.me/201001902838",
-    icon: <FaWhatsapp size={28} />,
+    icon: <FaWhatsapp size={30} />,
   },
   {
     name: "LinkedIn",
-    value: "mohamed-alshamy",
     href: "https://linkedin.com/in/mohamed-alshamy",
-    icon: <FaLinkedin size={26} />,
+    icon: <FaLinkedin size={28} />,
   },
   {
     name: "GitHub",
-    value: "Mohamed-Alshamy",
     href: "https://github.com/Mohamed-Alshamy",
-    icon: <FaGithub size={26} />,
+    icon: <FaGithub size={28} />,
   },
   {
     name: "Telegram",
-    value: "@mo7amed_alshamy",
     href: "https://t.me/mo7amed_alshamy",
-    icon: <FaTelegram size={26} />,
+    icon: <FaTelegram size={28} />,
   },
   {
     name: "X (Twitter)",
-    value: "@mo7amed_alshamy",
     href: "https://x.com/mo7amed_alshamy",
-    icon: <FaXTwitter size={24} />,
+    icon: <FaXTwitter size={26} />,
   },
   {
     name: "Facebook",
-    value: "Mo7amed.Alshamy",
     href: "https://www.facebook.com/Mo7amed.Alshamy",
-    icon: <FaFacebook size={26} />,
+    icon: <FaFacebook size={28} />,
   },
   {
     name: "Instagram",
-    value: "@mo7amed_alshamy",
     href: "https://www.instagram.com/mo7amed_alshamy",
-    icon: <FaInstagram size={26} />,
+    icon: <FaInstagram size={28} />,
   },
   {
     name: "Discord",
-    value: "@mo7amed_alshamy",
     href: "https://discord.com/channels/@mo7amed_alshamy",
-    icon: <FaDiscord size={26} />,
+    icon: <FaDiscord size={28} />,
   },
 ];
 
@@ -92,27 +82,25 @@ function Contact() {
 
       <p className="text-gray-400 text-center max-w-2xl mb-14 text-lg">
         Open to AI, Computer Vision, Automation, and Robotics collaborations,
-        projects, and opportunities. Feel free to reach out directly.
+        projects, and opportunities.
       </p>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 max-w-7xl w-full">
+      <div className="flex flex-wrap justify-center gap-5 max-w-4xl w-full">
         {contacts.map((item, index) => (
           <motion.a
             key={item.name}
             href={item.href}
+            aria-label={item.name}
+            title={item.name}
             target={item.href.startsWith("http") ? "_blank" : undefined}
             rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
-            whileHover={{ y: -6, scale: 1.02 }}
-            className="flex flex-col items-center text-center gap-3 p-6 bg-[#111827] border border-gray-700 rounded-2xl hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300 group"
+            transition={{ duration: 0.4, delay: index * 0.04 }}
+            whileHover={{ y: -6, scale: 1.1 }}
+            className="w-16 h-16 flex items-center justify-center rounded-2xl bg-[#111827] border border-gray-700 text-cyan-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300"
           >
-            <div className="text-cyan-400 group-hover:scale-110 transition-transform duration-300">
-              {item.icon}
-            </div>
-            <h3 className="text-white font-semibold text-base">{item.name}</h3>
-            <p className="text-gray-400 text-xs break-all">{item.value}</p>
+            {item.icon}
           </motion.a>
         ))}
       </div>
