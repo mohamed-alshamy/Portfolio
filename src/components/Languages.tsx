@@ -3,25 +3,25 @@ import { motion } from "framer-motion";
 const languages = [
   {
     name: "Arabic",
-    flag: "🇪🇬",
+    flag: "https://flagcdn.com/eg.svg",
     level: "Native",
     percent: 100,
   },
   {
     name: "English",
-    flag: "🇬🇧",
+    flag: "https://flagcdn.com/gb.svg",
     level: "Fluent",
     percent: 90,
   },
   {
     name: "French",
-    flag: "🇫🇷",
+    flag: "https://flagcdn.com/fr.svg",
     level: "Intermediate",
     percent: 60,
   },
   {
     name: "Russian",
-    flag: "🇷🇺",
+    flag: "https://flagcdn.com/ru.svg",
     level: "Intermediate",
     percent: 60,
   },
@@ -53,9 +53,11 @@ function Languages() {
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
-                <span className="text-2xl leading-none" role="img" aria-label={lang.name}>
-                  {lang.flag}
-                </span>
+                <img
+                  src={lang.flag}
+                  alt={`${lang.name} flag`}
+                  className="w-8 h-6 object-cover rounded-sm shadow-sm"
+                />
                 <h3 className="text-xl font-bold text-white">{lang.name}</h3>
               </div>
               <span className="text-sm font-medium text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full">
