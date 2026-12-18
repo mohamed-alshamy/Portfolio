@@ -2,39 +2,86 @@ import { motion } from "framer-motion";
 
 const skills = [
   {
-    title: "🤖 AI & Computer Vision",
+    title: "👁 Computer Vision & Video AI",
     items: [
-      "YOLO",
+      "YOLO (Ultralytics)",
       "OpenCV",
-      "TensorFlow",
-      "PyTorch",
-      "Keras",
       "Object Detection",
-      "Image Processing",
       "Object Tracking",
-      "Scene Understanding",
       "OCR",
+      "Pose Estimation",
+      "Face Recognition",
+      "Lane Detection",
+      "Image Processing",
+      "RTSP Streams",
+      "GStreamer",
+      "DeepStream",
+    ],
+  },
+  {
+    title: "🧠 AI, LLMs & Automation",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Keras",
+      "CNNs",
+      "LLMs",
+      "RAG Systems",
+      "Ollama",
+      "AI Agents",
+      "Prompt Engineering",
+      "Model Quantization",
+      "n8n",
+      "REST APIs",
+      "Telegram Bots",
+      "Odoo ERP & CRM",
     ],
   },
   {
     title: "🤖 Robotics & Embedded AI",
     items: [
-      "ROS2",
+      "ROS 2",
+      "ROS",
+      "CARLA",
       "NVIDIA Jetson",
       "Raspberry Pi",
-      "Arduino",
       "ESP32",
+      "Arduino",
       "CUDA",
-      "Autonomous Systems",
+      "Autonomous Navigation",
+      "Motion Planning",
       "Sensor Fusion",
       "LiDAR",
-      "IMU",
-      "GPS",
-      "Sonar",
     ],
   },
   {
-    title: "💻 Programming",
+    title: "⚙️ Backend, Data & Cloud",
+    items: [
+      "FastAPI",
+      "Docker",
+      "Kafka",
+      "Multi-threading",
+      "Microservices",
+      "SQL / NoSQL",
+      "Supabase",
+      "AWS",
+      "Google Cloud",
+      "Microsoft Azure",
+    ],
+  },
+  {
+    title: "🖧 Infrastructure & Networking",
+    items: [
+      "CCTV / NVR Systems",
+      "Issabel (Asterisk) PBX",
+      "Tailscale VPN",
+      "Servers & Switches",
+      "Hardware Maintenance",
+      "Real-Time Deployment",
+    ],
+  },
+  {
+    title: "💻 Programming & Tools",
     items: [
       "Python",
       "C",
@@ -42,50 +89,18 @@ const skills = [
       "Java",
       "MATLAB",
       "OOP",
-      "SDLC",
-    ],
-  },
-  {
-    title: "☁️ Cloud & Development",
-    items: [
-      "Docker",
       "Git",
       "GitHub",
+      "Linux",
+      "Windows",
       "Jupyter",
       "Google Colab",
       "VS Code",
-      "JetBrains IDEs",
-      "AWS",
-      "Google Cloud",
-      "Microsoft Azure",
-      "Linux",
-      "Windows",
-    ],
-  },
-  {
-    title: "🗄 Database",
-    items: [
-      "SQL",
-      "MySQL",
-      "NoSQL",
-      "Supabase",
-    ],
-  },
-  {
-    title: "🧠 AI Expertise",
-    items: [
-      "Computer Vision",
-      "Deep Learning",
-      "CNNs",
-      "RNNs",
-      "GANs",
-      "Reinforcement Learning",
-      "Motion Prediction",
-      "Real-Time AI Deployment",
     ],
   },
   {
     title: "🤝 Soft Skills",
+    fullWidth: true,
     items: [
       "Team Leadership",
       "Problem Solving",
@@ -101,18 +116,18 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="min-h-screen px-8 py-24 flex flex-col justify-center"
+      className="min-h-screen px-6 md:px-8 py-24 flex flex-col justify-center"
     >
       <motion.h2
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-5xl font-bold text-center mb-20 text-white"
+        className="text-4xl md:text-5xl font-bold text-center mb-20 text-white"
       >
         My <span className="text-cyan-400">Skills</span>
       </motion.h2>
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto w-full">
 
         {skills.map((skill, index) => (
 
@@ -125,17 +140,27 @@ function Skills() {
               delay: index * 0.08,
             }}
             whileHover={{
-              scale: 1.03,
-              y: -8,
+              scale: 1.02,
+              y: -6,
             }}
-            className="bg-[#111827] border border-gray-700 rounded-3xl p-8 shadow-lg hover:border-cyan-400 transition-all duration-300"
+            className={`bg-[#111827] border border-gray-700 rounded-3xl p-8 shadow-lg hover:border-cyan-400 transition-all duration-300 ${
+              skill.fullWidth ? "md:col-span-2 xl:col-span-3" : ""
+            }`}
           >
 
-            <h3 className="text-2xl font-bold text-cyan-400 mb-6">
+            <h3
+              className={`text-2xl font-bold text-cyan-400 mb-6 ${
+                skill.fullWidth ? "text-center" : ""
+              }`}
+            >
               {skill.title}
             </h3>
 
-            <div className="flex flex-wrap gap-3">
+            <div
+              className={`flex flex-wrap gap-3 ${
+                skill.fullWidth ? "justify-center" : ""
+              }`}
+            >
 
               {skill.items.map((item) => (
 
