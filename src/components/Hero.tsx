@@ -4,7 +4,10 @@ import cv from "../assets/CV/Mohamed Elsayed Alshamy.pdf";
 
 function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6 md:px-10 overflow-hidden">
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center px-6 md:px-10 overflow-hidden"
+    >
 
       {/* Grid Background */}
       <div
